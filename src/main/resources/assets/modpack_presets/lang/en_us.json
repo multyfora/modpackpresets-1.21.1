@@ -1,0 +1,13 @@
+{
+  "itemGroup.modpack_presets": "Example Mod Tab",
+  "block.modpack_presets.example_block": "Example Block",
+  "item.modpack_presets.example_item": "Example Item",
+
+  "modpack_presets.configuration.title": "Modpack Presets Configs",
+  "modpack_presets.configuration.section.modpack_presets.common.toml": "Modpack Presets Configs",
+  "modpack_presets.configuration.section.modpack_presets.common.toml.title": "Modpack Presets Configs",
+  "modpack_presets.configuration.items": "Item List",
+  "modpack_presets.configuration.logDirtBlock": "Log Dirt Block",
+  "modpack_presets.configuration.magicNumberIntroduction": "Magic Number Text",
+  "modpack_presets.configuration.magicNumber": "Magic Number"
+}
