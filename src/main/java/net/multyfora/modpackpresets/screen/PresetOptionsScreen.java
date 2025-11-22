@@ -5,6 +5,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.multyfora.modpackpresets.config.PresetConfig;
 import net.multyfora.modpackpresets.preset.ModPreset;
 import net.multyfora.modpackpresets.preset.PresetApplier;
 import net.multyfora.modpackpresets.preset.PresetOption;
@@ -23,14 +24,34 @@ public class PresetOptionsScreen extends Screen {
 
     @Override
     protected void init() {
-        this.optionList = new OptionListWidget(this.minecraft, this.width, this.height - 64, 32, 36);
+        this.optionList = new OptionListWidget(this.minecraft, this.width, this.height - 96, 32, 36);
         this.addRenderableWidget(this.optionList);
 
+        // Back button (move it to the left)
         this.addRenderableWidget(Button.builder(
                         Component.literal("Back"),
                         button -> this.minecraft.setScreen(parent)
                 )
-                .bounds(this.width / 2 - 100, this.height - 28, 200, 20)
+                .bounds(this.width / 2 - 154, this.height - 28, 150, 20)
+                .build());
+
+        // ADD THIS: Reload Game button
+        this.addRenderableWidget(Button.builder(
+                        Component.literal("Reload Game"),
+                        button -> {
+                            // Save any pending changes
+                            PresetConfig.saveConfig();
+                            // Disconnect from current world/server if connected
+                            if (this.minecraft.level != null) {
+                                this.minecraft.level.disconnect();
+                            }
+                            // Schedule game reload
+                            this.minecraft.execute(() -> {
+                                this.minecraft.stop();
+                            });
+                        }
+                )
+                .bounds(this.width / 2 + 4, this.height - 28, 150, 20)
                 .build());
     }
 
