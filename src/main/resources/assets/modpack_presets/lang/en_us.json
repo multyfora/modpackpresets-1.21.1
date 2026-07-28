@@ -1,13 +1,22 @@
 {
-  "itemGroup.modpack_presets": "Example Mod Tab",
-  "block.modpack_presets.example_block": "Example Block",
-  "item.modpack_presets.example_item": "Example Item",
+  "modpack_presets.configuration.title": "Modpack Presets Config",
+  "modpack_presets.configuration.section.modpack_presets.common.toml": "Modpack Presets",
+  "modpack_presets.configuration.section.modpack_presets.common.toml.title": "Modpack Presets Config",
 
-  "modpack_presets.configuration.title": "Modpack Presets Configs",
-  "modpack_presets.configuration.section.modpack_presets.common.toml": "Modpack Presets Configs",
-  "modpack_presets.configuration.section.modpack_presets.common.toml.title": "Modpack Presets Configs",
-  "modpack_presets.configuration.items": "Item List",
-  "modpack_presets.configuration.logDirtBlock": "Log Dirt Block",
-  "modpack_presets.configuration.magicNumberIntroduction": "Magic Number Text",
-  "modpack_presets.configuration.magicNumber": "Magic Number"
+  "screen.modpack_presets.title": "Mod Presets",
+  "screen.modpack_presets.select_preset": "Select a preset to view options",
+  "screen.modpack_presets.select_option": "Click an option to apply it (Requires Restart for mod changes)",
+  "screen.modpack_presets.options_count": "%d options",
+
+  "button.modpack_presets.done": "Done",
+  "button.modpack_presets.reload_config": "Reload Config",
+  "button.modpack_presets.select": "Select",
+  "button.modpack_presets.apply": "Apply",
+  "button.modpack_presets.back": "Back",
+  "button.modpack_presets.restart_game": "Restart Game",
+  "button.modpack_presets.restart": "Restart",
+  "button.modpack_presets.cancel": "Cancel",
+
+  "dialog.modpack_presets.restart_title": "Restart Game",
+  "dialog.modpack_presets.restart_message": "You need to restart Minecraft for some changes to take effect. Restart now?"
 }

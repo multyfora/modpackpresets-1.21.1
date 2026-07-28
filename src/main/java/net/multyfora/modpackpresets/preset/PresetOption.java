@@ -7,18 +7,20 @@ import java.util.Map;
 
 public class PresetOption {
     public String name;
+    public String description;
     public String imagePath;
-    public List<String> enableMods;
-    public List<String> disableMods;
-    public Map<String, Map<String, String>> modConfigs; // modId -> {key -> value}
-    public Map<String, String> gameSettings; // setting name -> value
+    public List<String> enableMods = new ArrayList<>();
+    public List<String> disableMods = new ArrayList<>();
+    public Map<String, Map<String, String>> modConfigs = new HashMap<>();
+    public Map<String, String> gameSettings = new HashMap<>();
+    public List<String> enableResourcePacks = new ArrayList<>();
+    public List<String> disableResourcePacks = new ArrayList<>();
+    public List<String> enableDataPacks = new ArrayList<>();
+    public List<String> disableDataPacks = new ArrayList<>();
+
+    public PresetOption() {}
 
     public PresetOption(String name) {
         this.name = name;
-        this.enableMods = new ArrayList<>();
-        this.imagePath = null;
-        this.disableMods = new ArrayList<>();
-        this.modConfigs = new HashMap<>();
-        this.gameSettings = new HashMap<>();
     }
 }

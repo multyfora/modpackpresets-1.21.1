@@ -112,28 +112,78 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
-
-    // Example mod dependency using a mod jar from ./libs with a flat dir repository
-    // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
-    // The group id is ignored when searching -- in this case, it is "blank"
-    // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
-
-    // Example mod dependency using a file as dependency
-    // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
-
-    // Example project dependency using a sister or child project:
-    // implementation project(":myproject")
-
-    // For more info:
-    // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
-    // http://www.gradle.org/docs/current/userguide/dependency_management.html
+    testImplementation "org.junit.jupiter:junit-jupiter-api:5.10.0"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.10.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.0"
+    testImplementation "com.google.code.gson:gson:2.10.1"
 }
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
+tasks.register('generateEmptyStructure') {
+    def outputFile = file('src/main/resources/data/modpack_presets/structure/modgametests.empty.nbt')
+    outputs.file(outputFile)
+    doLast {
+        outputFile.parentFile.mkdirs()
+        def baos = new java.io.ByteArrayOutputStream()
+        def dos = new java.io.DataOutputStream(baos)
+
+        // TAG_Compound (root, empty name)
+        dos.writeByte(10)
+        dos.writeShort(0)
+
+        // DataVersion: TAG_Int
+        dos.writeByte(3)
+        dos.writeShort(11); dos.writeBytes("DataVersion")
+        dos.writeInt(3955)
+
+        // size: TAG_Int_Array
+        dos.writeByte(11)
+        dos.writeShort(4); dos.writeBytes("size")
+        dos.writeInt(3); dos.writeInt(1); dos.writeInt(1); dos.writeInt(1)
+
+        // entities: TAG_List (empty)
+        dos.writeByte(9)
+        dos.writeShort(8); dos.writeBytes("entities")
+        dos.writeByte(0); dos.writeInt(0)
+
+        // palette: TAG_List with 1 entry (structure_void)
+        dos.writeByte(9)
+        dos.writeShort(7); dos.writeBytes("palette")
+        dos.writeByte(10); dos.writeInt(1)
+        dos.writeByte(8); dos.writeShort(4); dos.writeBytes("Name")
+        dos.writeShort(24); dos.writeBytes("minecraft:structure_void")
+        dos.writeByte(0)
+
+        // blocks: TAG_List with 1 entry
+        dos.writeByte(9)
+        dos.writeShort(6); dos.writeBytes("blocks")
+        dos.writeByte(10); dos.writeInt(1)
+
+        dos.writeByte(11); dos.writeShort(3); dos.writeBytes("pos")
+        dos.writeInt(3); dos.writeInt(0); dos.writeInt(0); dos.writeInt(0)
+
+        dos.writeByte(3); dos.writeShort(5); dos.writeBytes("state")
+        dos.writeInt(0)
+
+        dos.writeByte(0)
+
+        // End root compound
+        dos.writeByte(0)
+
+        dos.close()
+
+        def fos = new java.io.FileOutputStream(outputFile)
+        def gzos = new java.util.zip.GZIPOutputStream(fos)
+        gzos.write(baos.toByteArray())
+        gzos.close()
+        fos.close()
+    }
+}
+
+tasks.named('processResources').configure { dependsOn('generateEmptyStructure') }
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
