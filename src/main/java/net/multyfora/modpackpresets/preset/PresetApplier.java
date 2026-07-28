@@ -1,7 +1,16 @@
 package net.multyfora.modpackpresets.preset;
 
+import net.minecraft.client.AttackIndicatorStatus;
+import net.minecraft.client.CloudStatus;
+import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.NarratorStatus;
 import net.minecraft.client.Options;
+import net.minecraft.client.ParticleStatus;
+import net.minecraft.client.PrioritizeChunkUpdates;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.ChatVisiblity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -164,11 +173,92 @@ public class PresetApplier {
             try {
                 switch (key) {
                     case "renderdistance" -> options.renderDistance().set(Integer.parseInt(value));
-                    case "entityshadows" -> options.entityShadows().set(Boolean.parseBoolean(value));
+                    case "simulationdistance" -> options.simulationDistance().set(Integer.parseInt(value));
+                    case "frameratelimit" -> options.framerateLimit().set(Integer.parseInt(value));
+                    case "mipmaplevels" -> options.mipmapLevels().set(Integer.parseInt(value));
+                    case "biomeblendradius" -> options.biomeBlendRadius().set(Integer.parseInt(value));
+                    case "guiscale" -> options.guiScale().set(Integer.parseInt(value));
                     case "fov" -> options.fov().set(Integer.parseInt(value));
+                    case "menubackgroundblurriness" -> options.menuBackgroundBlurriness().set(Integer.parseInt(value));
+
                     case "gamma" -> options.gamma().set(Double.parseDouble(value));
+                    case "sensitivity" -> options.sensitivity().set(Double.parseDouble(value));
+                    case "entitydistancescaling" -> options.entityDistanceScaling().set(Double.parseDouble(value));
+                    case "mousewheelsensitivity" -> options.mouseWheelSensitivity().set(Double.parseDouble(value));
+                    case "chatopacity" -> options.chatOpacity().set(Double.parseDouble(value));
+                    case "chatlinespacing" -> options.chatLineSpacing().set(Double.parseDouble(value));
+                    case "chatscale" -> options.chatScale().set(Double.parseDouble(value));
+                    case "chatwidth" -> options.chatWidth().set(Double.parseDouble(value));
+                    case "chatheightunfocused" -> options.chatHeightUnfocused().set(Double.parseDouble(value));
+                    case "chatheightfocused" -> options.chatHeightFocused().set(Double.parseDouble(value));
+                    case "chatdelay" -> options.chatDelay().set(Double.parseDouble(value));
+                    case "notificationdisplaytime" -> options.notificationDisplayTime().set(Double.parseDouble(value));
+                    case "textbackgroundopacity" -> options.textBackgroundOpacity().set(Double.parseDouble(value));
+                    case "panoramaspeed" -> options.panoramaSpeed().set(Double.parseDouble(value));
+                    case "screeneffectscale" -> options.screenEffectScale().set(Double.parseDouble(value));
+                    case "foveffectscale" -> options.fovEffectScale().set(Double.parseDouble(value));
+                    case "darknesseffectscale" -> options.darknessEffectScale().set(Double.parseDouble(value));
+                    case "glintspeed" -> options.glintSpeed().set(Double.parseDouble(value));
+                    case "glintstrength" -> options.glintStrength().set(Double.parseDouble(value));
+                    case "damagetiltstrength" -> options.damageTiltStrength().set(Double.parseDouble(value));
+
+                    case "entityshadows" -> options.entityShadows().set(Boolean.parseBoolean(value));
                     case "fullscreen" -> options.fullscreen().set(Boolean.parseBoolean(value));
-                    case "particles" -> LOGGER.warn("Particles setting is not directly supported in game options");
+                    case "darkmojangstudiosbackground" -> options.darkMojangStudiosBackground().set(Boolean.parseBoolean(value));
+                    case "hidelightningflash" -> options.hideLightningFlash().set(Boolean.parseBoolean(value));
+                    case "hidesplashtexts" -> options.hideSplashTexts().set(Boolean.parseBoolean(value));
+                    case "ambientocclusion" -> options.ambientOcclusion().set(Boolean.parseBoolean(value));
+                    case "highcontrast" -> options.highContrast().set(Boolean.parseBoolean(value));
+                    case "narratorhotkey" -> options.narratorHotkey().set(Boolean.parseBoolean(value));
+                    case "rawmouseinput" -> options.rawMouseInput().set(Boolean.parseBoolean(value));
+                    case "autojump" -> options.autoJump().set(Boolean.parseBoolean(value));
+                    case "operatoritemstab" -> options.operatorItemsTab().set(Boolean.parseBoolean(value));
+                    case "autosuggestions" -> options.autoSuggestions().set(Boolean.parseBoolean(value));
+                    case "chatcolors" -> options.chatColors().set(Boolean.parseBoolean(value));
+                    case "chatlinks" -> options.chatLinks().set(Boolean.parseBoolean(value));
+                    case "chatlinksprompt" -> options.chatLinksPrompt().set(Boolean.parseBoolean(value));
+                    case "enablevsync" -> options.enableVsync().set(Boolean.parseBoolean(value));
+                    case "forceunicodefont" -> options.forceUnicodeFont().set(Boolean.parseBoolean(value));
+                    case "japaneseglyphvariants" -> options.japaneseGlyphVariants().set(Boolean.parseBoolean(value));
+                    case "invertymouse" -> options.invertYMouse().set(Boolean.parseBoolean(value));
+                    case "discretemousescroll" -> options.discreteMouseScroll().set(Boolean.parseBoolean(value));
+                    case "realmsnotifications" -> options.realmsNotifications().set(Boolean.parseBoolean(value));
+                    case "allowserverlisting" -> options.allowServerListing().set(Boolean.parseBoolean(value));
+                    case "reduceddebuginfo" -> options.reducedDebugInfo().set(Boolean.parseBoolean(value));
+                    case "showsubtitles" -> options.showSubtitles().set(Boolean.parseBoolean(value));
+                    case "directionalaudio" -> options.directionalAudio().set(Boolean.parseBoolean(value));
+                    case "backgroundforchatonly" -> options.backgroundForChatOnly().set(Boolean.parseBoolean(value));
+                    case "touchscreen" -> options.touchscreen().set(Boolean.parseBoolean(value));
+                    case "bobview" -> options.bobView().set(Boolean.parseBoolean(value));
+                    case "togglecrouch" -> options.toggleCrouch().set(Boolean.parseBoolean(value));
+                    case "togglesprint" -> options.toggleSprint().set(Boolean.parseBoolean(value));
+                    case "hidematchednames" -> options.hideMatchedNames().set(Boolean.parseBoolean(value));
+                    case "showautosaveindicator" -> options.showAutosaveIndicator().set(Boolean.parseBoolean(value));
+                    case "onlyshowsecurechat" -> options.onlyShowSecureChat().set(Boolean.parseBoolean(value));
+                    case "telemetryoptinextra" -> options.telemetryOptInExtra().set(Boolean.parseBoolean(value));
+
+                    case "cloudstatus" -> options.cloudStatus().set(CloudStatus.valueOf(value.toUpperCase()));
+                    case "graphicsmode" -> options.graphicsMode().set(GraphicsStatus.valueOf(value.toUpperCase()));
+                    case "particles" -> options.particles().set(ParticleStatus.valueOf(value.toUpperCase()));
+                    case "attackindicator" -> options.attackIndicator().set(AttackIndicatorStatus.valueOf(value.toUpperCase()));
+                    case "prioritizechunkupdates" -> options.prioritizeChunkUpdates().set(PrioritizeChunkUpdates.valueOf(value.toUpperCase()));
+                    case "mainhand" -> options.mainHand().set(HumanoidArm.valueOf(value.toUpperCase()));
+                    case "chatvisibility" -> options.chatVisibility().set(ChatVisiblity.valueOf(value.toUpperCase()));
+                    case "narrator" -> options.narrator().set(NarratorStatus.valueOf(value.toUpperCase()));
+
+                    case "sounddevice" -> options.soundDevice().set(value);
+
+                    case "soundcategory_master" -> options.getSoundSourceOptionInstance(SoundSource.MASTER).set(Double.parseDouble(value));
+                    case "soundcategory_music" -> options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(Double.parseDouble(value));
+                    case "soundcategory_record" -> options.getSoundSourceOptionInstance(SoundSource.RECORDS).set(Double.parseDouble(value));
+                    case "soundcategory_weather" -> options.getSoundSourceOptionInstance(SoundSource.WEATHER).set(Double.parseDouble(value));
+                    case "soundcategory_block" -> options.getSoundSourceOptionInstance(SoundSource.BLOCKS).set(Double.parseDouble(value));
+                    case "soundcategory_hostile" -> options.getSoundSourceOptionInstance(SoundSource.HOSTILE).set(Double.parseDouble(value));
+                    case "soundcategory_neutral" -> options.getSoundSourceOptionInstance(SoundSource.NEUTRAL).set(Double.parseDouble(value));
+                    case "soundcategory_player" -> options.getSoundSourceOptionInstance(SoundSource.PLAYERS).set(Double.parseDouble(value));
+                    case "soundcategory_ambient" -> options.getSoundSourceOptionInstance(SoundSource.AMBIENT).set(Double.parseDouble(value));
+                    case "soundcategory_voice" -> options.getSoundSourceOptionInstance(SoundSource.VOICE).set(Double.parseDouble(value));
+
                     case "difficulty" -> LOGGER.warn("Difficulty requires world context and cannot be set via options");
                     default -> LOGGER.warn("Unknown game setting: {}", key);
                 }
